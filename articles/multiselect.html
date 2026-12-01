@@ -702,8 +702,17 @@ results through Shiny.</p>
 </h2>
 <p><code><a href="../reference/updateGlassMultiSelect.html">updateGlassMultiSelect()</a></code> updates choices, selection,
 style, shape, disabled state, search visibility and threshold, summary
-mode, and dropdown height — in one transaction:</p>
+mode, and dropdown height — in one transaction. It can also update
+tongue mode, size, glass strength, and width:</p>
 <div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/updateGlassMultiSelect.html">updateGlassMultiSelect</a></span><span class="op">(</span></span>
+<span>  <span class="va">session</span>, <span class="st">"pick"</span>, tongue <span class="op">=</span> <span class="cn">TRUE</span>, size <span class="op">=</span> <span class="st">"sm"</span>, glass_strength <span class="op">=</span> <span class="fl">0.25</span>,</span>
+<span>  width <span class="op">=</span> <span class="st">"130px"</span>, dropdown_max_height <span class="op">=</span> <span class="st">"180px"</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>Omitted appearance arguments leave their current values in place.
+Updating choices does not replay the opening animation while a dropdown
+is already open; closing and reopening uses the current tongue mode.</p>
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ui</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/fluidPage.html" class="external-link">fluidPage</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="../reference/useGlassTabs.html">useGlassTabs</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/actionButton.html" class="external-link">actionButton</a></span><span class="op">(</span><span class="st">"subset"</span>, <span class="st">"Keep first 3 fruits"</span><span class="op">)</span>,</span>
@@ -751,7 +760,7 @@ keeps the intersection of the current selection and the new choice
 set.</li>
 </ul>
 <p>Three arguments control the transaction itself:</p>
-<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">server</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">input</span>, <span class="va">output</span>, <span class="va">session</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/observeEvent.html" class="external-link">observeEvent</a></span><span class="op">(</span><span class="va">input</span><span class="op">$</span><span class="va">region</span>, <span class="op">{</span></span>
 <span>    <span class="fu"><a href="../reference/updateGlassMultiSelect.html">updateGlassMultiSelect</a></span><span class="op">(</span></span>
@@ -789,7 +798,7 @@ the linked-filters recipe).</li>
 </h2>
 <p>For dynamic layouts, modals, sidebars, or tab changes, close an open
 dropdown explicitly from the server:</p>
-<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">server</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">input</span>, <span class="va">output</span>, <span class="va">session</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/observeEvent.html" class="external-link">observeEvent</a></span><span class="op">(</span><span class="va">input</span><span class="op">$</span><span class="va">change_layout</span>, <span class="op">{</span></span>
 <span>    <span class="fu"><a href="../reference/closeGlassSelect.html">closeGlassMultiSelect</a></span><span class="op">(</span><span class="va">session</span>, <span class="st">"pick"</span><span class="op">)</span></span>
@@ -806,7 +815,7 @@ hand-rolled overlay — so an open panel never floats above a dialog.</p>
 <div class="section level3">
 <h3 id="built-in-presets">Built-in presets<a class="anchor" aria-label="anchor" href="#built-in-presets"></a>
 </h3>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/glassMultiSelect.html">glassMultiSelect</a></span><span class="op">(</span><span class="st">"f"</span>, <span class="va">fruits</span>, theme <span class="op">=</span> <span class="st">"dark"</span><span class="op">)</span>   <span class="co"># default</span></span>
 <span><span class="fu"><a href="../reference/glassMultiSelect.html">glassMultiSelect</a></span><span class="op">(</span><span class="st">"f"</span>, <span class="va">fruits</span>, theme <span class="op">=</span> <span class="st">"light"</span><span class="op">)</span>  <span class="co"># white panel, dark text</span></span>
 <span><span class="fu"><a href="../reference/glassMultiSelect.html">glassMultiSelect</a></span><span class="op">(</span><span class="st">"f"</span>, <span class="va">fruits</span>, theme <span class="op">=</span> <span class="st">"auto"</span><span class="op">)</span>   <span class="co"># follows Bootstrap/bslib color mode</span></span></code></pre></div>
@@ -818,7 +827,7 @@ in bs4Dash, for example — pass that selector as
 <code>dark_selector</code>, and the widget emits an extra scoped style
 block that reverts colors to the dark defaults whenever the selector is
 active:</p>
-<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/glassMultiSelect.html">glassMultiSelect</a></span><span class="op">(</span><span class="st">"f"</span>, <span class="va">fruits</span>,</span>
 <span>  theme <span class="op">=</span> <span class="st">"auto"</span>,</span>
 <span>  dark_selector <span class="op">=</span> <span class="st">"body.dark-mode"</span></span>
@@ -829,7 +838,7 @@ active:</p>
 </h3>
 <p>Supply only the colors you want to change; everything else inherits
 from the <code>mode</code> base preset:</p>
-<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># One field — accent colour only</span></span>
 <span><span class="fu"><a href="../reference/glassMultiSelect.html">glassMultiSelect</a></span><span class="op">(</span><span class="st">"f"</span>, <span class="va">fruits</span>,</span>
 <span>  theme <span class="op">=</span> <span class="fu"><a href="../reference/glass_select_theme.html">glass_select_theme</a></span><span class="op">(</span>accent_color <span class="op">=</span> <span class="st">"#f59e0b"</span><span class="op">)</span></span>
@@ -897,7 +906,7 @@ from the <code>mode</code> base preset:</p>
 <div class="section level3">
 <h3 id="presentation-tongue-labels-corners-width">Presentation: tongue, labels, corners, width<a class="anchor" aria-label="anchor" href="#presentation-tongue-labels-corners-width"></a>
 </h3>
-<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/glassMultiSelect.html">glassMultiSelect</a></span><span class="op">(</span><span class="st">"f"</span>, <span class="va">fruits</span>,</span>
 <span>  tongue <span class="op">=</span> <span class="cn">TRUE</span>,              <span class="co"># attached unfurl (default); FALSE = detached short fade</span></span>
 <span>  label_bold <span class="op">=</span> <span class="cn">TRUE</span>,          <span class="co"># semibold field label, matching native inputs</span></span>
@@ -924,7 +933,7 @@ works inside a <code><a href="../reference/glassTabsUI.html">glassTabsUI()</a></
 with <code>dark_selector</code> for the dashboard’s dark-mode class.
 Each instance is scoped to its own <code>inputId</code> and works
 independently; when one dropdown is open it floats above the others:</p>
-<div class="sourceCode" id="cb29"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ui</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/fluidPage.html" class="external-link">fluidPage</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="../reference/useGlassTabs.html">useGlassTabs</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="../reference/glassMultiSelect.html">glassMultiSelect</a></span><span class="op">(</span><span class="st">"a"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>X <span class="op">=</span> <span class="st">"x"</span>, Y <span class="op">=</span> <span class="st">"y"</span>, Z <span class="op">=</span> <span class="st">"z"</span><span class="op">)</span><span class="op">)</span>,</span>
@@ -972,7 +981,7 @@ assistive technology.</li>
 </h2>
 <p>This is the pattern most apps end up with — two filters, one driving
 the other, tags beside the results, and a reset that clears both:</p>
-<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://shiny.posit.co/" class="external-link">shiny</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/PrigasG/glasstabs" class="external-link">glasstabs</a></span><span class="op">)</span></span>
 <span></span>

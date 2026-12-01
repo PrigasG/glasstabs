@@ -447,7 +447,19 @@ server <- function(input, output, session) {
 
 [`updateGlassSelect()`](https://prigasg.github.io/glasstabs/reference/updateGlassSelect.md)
 can update: - available choices - current selection - selection marker
-style
+style - tongue mode, size, glass strength, width, and option-list height
+
+``` r
+
+updateGlassSelect(
+  session, "pick", tongue = TRUE, size = "sm", glass_strength = 0.25,
+  width = "130px", dropdown_max_height = "180px"
+)
+```
+
+Appearance arguments default to `NULL`, which keeps the current setting.
+Updating choices does not replay the opening animation while a dropdown
+is already open; closing and reopening uses the current tongue mode.
 
 ``` r
 

@@ -357,6 +357,10 @@ value changes. See the [linked filters
 guide](https://prigasg.github.io/glasstabs/articles/linked-filters.html)
 for coordinated updates.
 
+Both select update helpers can change tongue mode, size, glass strength,
+width, and dropdown height while the app runs. A choices-only update
+preserves the widget’s current tongue mode.
+
 [`glassPage()`](https://prigasg.github.io/glasstabs/reference/glassPage.md)
 is an experimental fillable page wrapper for `bslib`. It loads the
 glasstabs dependency automatically, so do not add a second

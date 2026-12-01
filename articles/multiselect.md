@@ -607,7 +607,20 @@ search results through Shiny.
 [`updateGlassMultiSelect()`](https://prigasg.github.io/glasstabs/reference/updateGlassMultiSelect.md)
 updates choices, selection, style, shape, disabled state, search
 visibility and threshold, summary mode, and dropdown height — in one
-transaction:
+transaction. It can also update tongue mode, size, glass strength, and
+width:
+
+``` r
+
+updateGlassMultiSelect(
+  session, "pick", tongue = TRUE, size = "sm", glass_strength = 0.25,
+  width = "130px", dropdown_max_height = "180px"
+)
+```
+
+Omitted appearance arguments leave their current values in place.
+Updating choices does not replay the opening animation while a dropdown
+is already open; closing and reopening uses the current tongue mode.
 
 ``` r
 

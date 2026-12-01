@@ -69,7 +69,12 @@ style of an existing <code><a href="glassSelect.html">glassSelect()</a></code> i
 <span>  disabled <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  disabled_choices <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  searchable <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  search_threshold <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  search_threshold <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  size <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  glass_strength <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  dropdown_max_height <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  width <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  tongue <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -127,6 +132,32 @@ or <code>"auto"</code>. <code>NULL</code> keeps the current setting.</p></dd>
 <dd><p>Optional new choice-count threshold used when
 <code>searchable = "auto"</code>. <code>NULL</code> keeps the current threshold.</p></dd>
 
+
+<dt id="arg-size">size<a class="anchor" aria-label="anchor" href="#arg-size"></a></dt>
+<dd><p>Optional field density: <code>"md"</code>, <code>"sm"</code>, or
+<code>"lg"</code>. <code>NULL</code> leaves the current size unchanged.</p></dd>
+
+
+<dt id="arg-glass-strength">glass_strength<a class="anchor" aria-label="anchor" href="#arg-glass-strength"></a></dt>
+<dd><p>Optional decorative glass intensity from 0 to 1.
+<code>NULL</code> leaves the current intensity unchanged.</p></dd>
+
+
+<dt id="arg-dropdown-max-height">dropdown_max_height<a class="anchor" aria-label="anchor" href="#arg-dropdown-max-height"></a></dt>
+<dd><p>Optional CSS length for the scrollable option
+list. <code>NULL</code> leaves the current height unchanged.</p></dd>
+
+
+<dt id="arg-width">width<a class="anchor" aria-label="anchor" href="#arg-width"></a></dt>
+<dd><p>Optional CSS width for the widget. <code>NULL</code> leaves the
+current width unchanged.</p></dd>
+
+
+<dt id="arg-tongue">tongue<a class="anchor" aria-label="anchor" href="#arg-tongue"></a></dt>
+<dd><p>Optional logical. <code>TRUE</code> attaches the dropdown with the
+tongue unfurl animation, <code>FALSE</code> uses a detached panel, and
+<code>NULL</code> leaves the current mode unchanged.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -142,6 +173,10 @@ widget.</p>
 <li><p><code>check_style = NULL</code> leaves the current style unchanged</p></li>
 </ul><p>When <code>choices</code> is supplied and <code>selected</code> is not, the browser side
 keeps the current selection if it is still present in the new choices.</p>
+<p>Tongue mode, size, glass strength, width, and option-list height can change without
+rebuilding the input. Structural settings such as the field label, theme,
+and server mode are set by <code><a href="glassSelect.html">glassSelect()</a></code> when the widget is created;
+rebuild the widget with <code><a href="https://rdrr.io/pkg/shiny/man/renderUI.html" class="external-link">shiny::renderUI()</a></code> to change those settings.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

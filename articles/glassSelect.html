@@ -470,8 +470,18 @@ choices only — the All row is excluded from it.</p>
 <h2 id="updating-choices-and-selection-from-the-server">Updating choices and selection from the server<a class="anchor" aria-label="anchor" href="#updating-choices-and-selection-from-the-server"></a>
 </h2>
 <p><code><a href="../reference/updateGlassSelect.html">updateGlassSelect()</a></code> can update: - available choices -
-current selection - selection marker style</p>
+current selection - selection marker style - tongue mode, size, glass
+strength, width, and option-list height</p>
 <div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/updateGlassSelect.html">updateGlassSelect</a></span><span class="op">(</span></span>
+<span>  <span class="va">session</span>, <span class="st">"pick"</span>, tongue <span class="op">=</span> <span class="cn">TRUE</span>, size <span class="op">=</span> <span class="st">"sm"</span>, glass_strength <span class="op">=</span> <span class="fl">0.25</span>,</span>
+<span>  width <span class="op">=</span> <span class="st">"130px"</span>, dropdown_max_height <span class="op">=</span> <span class="st">"180px"</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>Appearance arguments default to <code>NULL</code>, which keeps the
+current setting. Updating choices does not replay the opening animation
+while a dropdown is already open; closing and reopening uses the current
+tongue mode.</p>
+<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/observeEvent.html" class="external-link">observeEvent</a></span><span class="op">(</span><span class="va">input</span><span class="op">$</span><span class="va">filled</span>, <span class="op">{</span></span>
 <span>  <span class="fu"><a href="../reference/updateGlassSelect.html">updateGlassSelect</a></span><span class="op">(</span></span>
 <span>    <span class="va">session</span>,</span>
@@ -488,7 +498,7 @@ current selection - selection marker style</p>
 <li>
 <code>selected = character(0)</code> clears the selection</li>
 </ul>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ui</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/fluidPage.html" class="external-link">fluidPage</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="../reference/useGlassTabs.html">useGlassTabs</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/actionButton.html" class="external-link">actionButton</a></span><span class="op">(</span><span class="st">"subset"</span>, <span class="st">"Keep first 2 fruits"</span><span class="op">)</span>,</span>
@@ -548,7 +558,7 @@ label change means recreating the widget with
 <div class="section level3">
 <h3 id="built-in-presets">Built-in presets<a class="anchor" aria-label="anchor" href="#built-in-presets"></a>
 </h3>
-<div class="sourceCode" id="cb23"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/glassSelect.html">glassSelect</a></span><span class="op">(</span><span class="st">"f"</span>, <span class="va">fruits</span>, theme <span class="op">=</span> <span class="st">"dark"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/glassSelect.html">glassSelect</a></span><span class="op">(</span><span class="st">"f"</span>, <span class="va">fruits</span>, theme <span class="op">=</span> <span class="st">"light"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/glassSelect.html">glassSelect</a></span><span class="op">(</span><span class="st">"f"</span>, <span class="va">fruits</span>, theme <span class="op">=</span> <span class="st">"auto"</span><span class="op">)</span></span></code></pre></div>
@@ -559,7 +569,7 @@ code.</p>
 <div class="section level3">
 <h3 id="custom-theme-with-glass_select_theme">Custom theme with <code>glass_select_theme()</code><a class="anchor" aria-label="anchor" href="#custom-theme-with-glass_select_theme"></a>
 </h3>
-<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/glassSelect.html">glassSelect</a></span><span class="op">(</span></span>
 <span>  <span class="st">"f"</span>,</span>
 <span>  <span class="va">fruits</span>,</span>
@@ -612,7 +622,7 @@ code.</p>
 <p><code><a href="../reference/glassSelect.html">glassSelect()</a></code> can be used without the tab widget. You
 only need <code><a href="../reference/useGlassTabs.html">useGlassTabs()</a></code> to load the package CSS and
 JavaScript assets:</p>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ui</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/shiny/man/fluidPage.html" class="external-link">fluidPage</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="../reference/useGlassTabs.html">useGlassTabs</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  <span class="fu"><a href="../reference/glassSelect.html">glassSelect</a></span><span class="op">(</span><span class="st">"region"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>North <span class="op">=</span> <span class="st">"North"</span>, South <span class="op">=</span> <span class="st">"South"</span>, East <span class="op">=</span> <span class="st">"East"</span><span class="op">)</span><span class="op">)</span>,</span>

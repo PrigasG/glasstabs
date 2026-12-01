@@ -75,7 +75,11 @@ glassMultiSelect() input."><meta property="og:image" content="https://prigasg.gi
 <span>  search_threshold <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  selection_display <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  selection_max_items <span class="op">=</span> <span class="cn">NULL</span>,</span>
-<span>  dropdown_max_height <span class="op">=</span> <span class="cn">NULL</span></span>
+<span>  dropdown_max_height <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  size <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  glass_strength <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  width <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  tongue <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -161,6 +165,27 @@ or <code>"auto"</code>. <code>NULL</code> keeps the current setting.</p></dd>
 <dd><p>Optional new option-area maximum height as a CSS
 unit. <code>NULL</code> keeps the current height.</p></dd>
 
+
+<dt id="arg-size">size<a class="anchor" aria-label="anchor" href="#arg-size"></a></dt>
+<dd><p>Optional field density: <code>"md"</code>, <code>"sm"</code>, or
+<code>"lg"</code>. <code>NULL</code> leaves the current size unchanged.</p></dd>
+
+
+<dt id="arg-glass-strength">glass_strength<a class="anchor" aria-label="anchor" href="#arg-glass-strength"></a></dt>
+<dd><p>Optional decorative glass intensity from 0 to 1.
+<code>NULL</code> leaves the current intensity unchanged.</p></dd>
+
+
+<dt id="arg-width">width<a class="anchor" aria-label="anchor" href="#arg-width"></a></dt>
+<dd><p>Optional CSS width for the widget. <code>NULL</code> leaves the
+current width unchanged.</p></dd>
+
+
+<dt id="arg-tongue">tongue<a class="anchor" aria-label="anchor" href="#arg-tongue"></a></dt>
+<dd><p>Optional logical. <code>TRUE</code> attaches the dropdown with the
+tongue unfurl animation, <code>FALSE</code> uses a detached panel, and
+<code>NULL</code> leaves the current mode unchanged.</p></dd>
+
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -175,6 +200,10 @@ client-side widget.</p>
 <li><p><code>selected = character(0)</code> clears the selection</p></li>
 </ul><p>When <code>choices</code> is supplied and <code>selected</code> is not, the browser side
 keeps the intersection of the current selection and the new set of choices.</p>
+<p>Tongue mode, size, glass strength, width, and option-list height can change without
+rebuilding the input. Structural settings such as the field label, theme,
+and server mode are set by <code><a href="glassMultiSelect.html">glassMultiSelect()</a></code> when the widget is created;
+rebuild the widget with <code><a href="https://rdrr.io/pkg/shiny/man/renderUI.html" class="external-link">shiny::renderUI()</a></code> to change those settings.</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

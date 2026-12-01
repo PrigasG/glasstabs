@@ -35,6 +35,13 @@
 
 ### Select appearance and integration
 
+- [`updateGlassSelect()`](https://prigasg.github.io/glasstabs/reference/updateGlassSelect.md)
+  and
+  [`updateGlassMultiSelect()`](https://prigasg.github.io/glasstabs/reference/updateGlassMultiSelect.md)
+  can now change tongue mode, input size, glass strength, width and
+  option-list height without rebuilding the widget. Omitting these
+  arguments preserves their current values; a choices-only update
+  retains the existing tongue animation.
 - Add `glass_strength` (0 to 1) across tabs and both select widgets, and
   `size` for compact or large select triggers. Existing defaults remain.
   Decorative transfer intensity follows glass strength and is skipped at

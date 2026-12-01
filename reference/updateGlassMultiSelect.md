@@ -23,7 +23,11 @@ updateGlassMultiSelect(
   search_threshold = NULL,
   selection_display = NULL,
   selection_max_items = NULL,
-  dropdown_max_height = NULL
+  dropdown_max_height = NULL,
+  size = NULL,
+  glass_strength = NULL,
+  width = NULL,
+  tongue = NULL
 )
 ```
 
@@ -105,6 +109,27 @@ updateGlassMultiSelect(
   Optional new option-area maximum height as a CSS unit. `NULL` keeps
   the current height.
 
+- size:
+
+  Optional field density: `"md"`, `"sm"`, or `"lg"`. `NULL` leaves the
+  current size unchanged.
+
+- glass_strength:
+
+  Optional decorative glass intensity from 0 to 1. `NULL` leaves the
+  current intensity unchanged.
+
+- width:
+
+  Optional CSS width for the widget. `NULL` leaves the current width
+  unchanged.
+
+- tongue:
+
+  Optional logical. `TRUE` attaches the dropdown with the tongue unfurl
+  animation, `FALSE` uses a detached panel, and `NULL` leaves the
+  current mode unchanged.
+
 ## Value
 
 No return value. Called for its side effect of updating the client-side
@@ -122,6 +147,14 @@ This function now follows Shiny-style update semantics more closely:
 
 When `choices` is supplied and `selected` is not, the browser side keeps
 the intersection of the current selection and the new set of choices.
+
+Tongue mode, size, glass strength, width, and option-list height can
+change without rebuilding the input. Structural settings such as the
+field label, theme, and server mode are set by
+[`glassMultiSelect()`](https://prigasg.github.io/glasstabs/reference/glassMultiSelect.md)
+when the widget is created; rebuild the widget with
+[`shiny::renderUI()`](https://rdrr.io/pkg/shiny/man/renderUI.html) to
+change those settings.
 
 ## See also
 

@@ -70,7 +70,9 @@
 </ul></div>
 <div class="section level3">
 <h3 id="select-appearance-and-integration-0-4-2">Select appearance and integration<a class="anchor" aria-label="anchor" href="#select-appearance-and-integration-0-4-2"></a></h3>
-<ul><li>Add <code>glass_strength</code> (0 to 1) across tabs and both select widgets, and <code>size</code> for compact or large select triggers. Existing defaults remain. Decorative transfer intensity follows glass strength and is skipped at zero.</li>
+<ul><li>
+<code><a href="../reference/updateGlassSelect.html">updateGlassSelect()</a></code> and <code><a href="../reference/updateGlassMultiSelect.html">updateGlassMultiSelect()</a></code> can now change tongue mode, input size, glass strength, width and option-list height without rebuilding the widget. Omitting these arguments preserves their current values; a choices-only update retains the existing tongue animation.</li>
+<li>Add <code>glass_strength</code> (0 to 1) across tabs and both select widgets, and <code>size</code> for compact or large select triggers. Existing defaults remain. Decorative transfer intensity follows glass strength and is skipped at zero.</li>
 <li>Add independent <code>trigger_bg</code> and <code>dropdown_bg</code> custom theme surfaces.</li>
 <li>Single-select accepts <code>dropdown_max_height</code> for its option list.</li>
 <li>Long single- and multi-select lists show a subtle “Scroll for more” cue while more options remain below. Open panels limit their option area to the available viewport space and update the cue after scrolling, filtering, choice updates and resizing. Rebinding a select keeps one cue and releases its previous scroll listener. Revealing an active option scrolls only the option list, keeping the page and dropdown anchor in place.</li>

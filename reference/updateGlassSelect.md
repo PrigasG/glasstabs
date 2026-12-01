@@ -18,7 +18,12 @@ updateGlassSelect(
   disabled = NULL,
   disabled_choices = NULL,
   searchable = NULL,
-  search_threshold = NULL
+  search_threshold = NULL,
+  size = NULL,
+  glass_strength = NULL,
+  dropdown_max_height = NULL,
+  width = NULL,
+  tongue = NULL
 )
 ```
 
@@ -72,6 +77,32 @@ updateGlassSelect(
   Optional new choice-count threshold used when `searchable = "auto"`.
   `NULL` keeps the current threshold.
 
+- size:
+
+  Optional field density: `"md"`, `"sm"`, or `"lg"`. `NULL` leaves the
+  current size unchanged.
+
+- glass_strength:
+
+  Optional decorative glass intensity from 0 to 1. `NULL` leaves the
+  current intensity unchanged.
+
+- dropdown_max_height:
+
+  Optional CSS length for the scrollable option list. `NULL` leaves the
+  current height unchanged.
+
+- width:
+
+  Optional CSS width for the widget. `NULL` leaves the current width
+  unchanged.
+
+- tongue:
+
+  Optional logical. `TRUE` attaches the dropdown with the tongue unfurl
+  animation, `FALSE` uses a detached panel, and `NULL` leaves the
+  current mode unchanged.
+
 ## Value
 
 No return value. Called for its side effect of updating the client-side
@@ -91,6 +122,14 @@ This function follows Shiny-style update semantics:
 
 When `choices` is supplied and `selected` is not, the browser side keeps
 the current selection if it is still present in the new choices.
+
+Tongue mode, size, glass strength, width, and option-list height can
+change without rebuilding the input. Structural settings such as the
+field label, theme, and server mode are set by
+[`glassSelect()`](https://prigasg.github.io/glasstabs/reference/glassSelect.md)
+when the widget is created; rebuild the widget with
+[`shiny::renderUI()`](https://rdrr.io/pkg/shiny/man/renderUI.html) to
+change those settings.
 
 ## See also
 
