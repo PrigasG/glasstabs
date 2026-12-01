@@ -434,6 +434,10 @@ glassSelect <- function(
 #'
 #' When \code{choices} is supplied and \code{selected} is not, the browser side
 #' keeps the current selection if it is still present in the new choices.
+#' Tongue mode, size, glass strength, width, and option-list height can change without
+#' rebuilding the input. Structural settings such as the field label, theme,
+#' and server mode are set by [glassSelect()] when the widget is created;
+#' rebuild the widget with [shiny::renderUI()] to change those settings.
 #'
 #' @param session Shiny session.
 #' @param inputId Input id of the widget.
@@ -456,6 +460,17 @@ glassSelect <- function(
 #'   or \code{"auto"}. \code{NULL} keeps the current setting.
 #' @param search_threshold Optional new choice-count threshold used when
 #'   \code{searchable = "auto"}. \code{NULL} keeps the current threshold.
+#' @param size Optional field density: \code{"md"}, \code{"sm"}, or
+#'   \code{"lg"}. \code{NULL} leaves the current size unchanged.
+#' @param glass_strength Optional decorative glass intensity from 0 to 1.
+#'   \code{NULL} leaves the current intensity unchanged.
+#' @param dropdown_max_height Optional CSS length for the scrollable option
+#'   list. \code{NULL} leaves the current height unchanged.
+#' @param width Optional CSS width for the widget. \code{NULL} leaves the
+#'   current width unchanged.
+#' @param tongue Optional logical. \code{TRUE} attaches the dropdown with the
+#'   tongue unfurl animation, \code{FALSE} uses a detached panel, and
+#'   \code{NULL} leaves the current mode unchanged.
 #'
 #' @return No return value. Called for its side effect of updating the client-side
 #'   widget.
@@ -472,7 +487,12 @@ updateGlassSelect <- function(
     disabled = NULL,
     disabled_choices = NULL,
     searchable = NULL,
-    search_threshold = NULL
+    search_threshold = NULL,
+    size = NULL,
+    glass_strength = NULL,
+    dropdown_max_height = NULL,
+    width = NULL,
+    tongue = NULL
 ) {
   if (is.function(session$sendCustomMessage) && is.function(session$ns)) {
     .gt_check_session(session, "sendCustomMessage")
@@ -490,6 +510,13 @@ updateGlassSelect <- function(
   if (!is.null(search_threshold)) {
     search_threshold <- .gt_positive_int(search_threshold, "search_threshold")
   }
+  if (!is.null(size)) size <- .gt_match_arg(size, c("md", "sm", "lg"), "size")
+  if (!is.null(glass_strength)) glass_strength <- .gt_glass_strength(glass_strength)
+  if (!is.null(dropdown_max_height)) {
+    dropdown_max_height <- .gt_css_unit(dropdown_max_height, "dropdown_max_height")
+  }
+  if (!is.null(width)) width <- .gt_css_unit(width, "width")
+  if (!is.null(tongue)) .gt_check_flag(tongue, "tongue")
 
   message <- list()
 
@@ -537,6 +564,11 @@ updateGlassSelect <- function(
   }
   if (!is.null(searchable)) message$searchable <- searchable
   if (!is.null(search_threshold)) message$search_threshold <- search_threshold
+  if (!is.null(size)) message$size <- size
+  if (!is.null(glass_strength)) message$glass_strength <- glass_strength
+  if (!is.null(dropdown_max_height)) message$dropdown_max_height <- dropdown_max_height
+  if (!is.null(width)) message$width <- width
+  if (!is.null(tongue)) message$tongue <- tongue
 
   if (is.function(session$sendCustomMessage) && is.function(session$ns)) {
     session$sendCustomMessage(

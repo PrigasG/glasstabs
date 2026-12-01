@@ -694,6 +694,10 @@ glassMultiSelect <- function(
 #'
 #' When \code{choices} is supplied and \code{selected} is not, the browser side
 #' keeps the intersection of the current selection and the new set of choices.
+#' Tongue mode, size, glass strength, width, and option-list height can change without
+#' rebuilding the input. Structural settings such as the field label, theme,
+#' and server mode are set by [glassMultiSelect()] when the widget is created;
+#' rebuild the widget with [shiny::renderUI()] to change those settings.
 #'
 #' @param session Shiny session.
 #' @param inputId Input id of the widget.
@@ -726,6 +730,15 @@ glassMultiSelect <- function(
 #' @param selection_max_items Optional new summary label limit.
 #' @param dropdown_max_height Optional new option-area maximum height as a CSS
 #'   unit. \code{NULL} keeps the current height.
+#' @param size Optional field density: \code{"md"}, \code{"sm"}, or
+#'   \code{"lg"}. \code{NULL} leaves the current size unchanged.
+#' @param glass_strength Optional decorative glass intensity from 0 to 1.
+#'   \code{NULL} leaves the current intensity unchanged.
+#' @param width Optional CSS width for the widget. \code{NULL} leaves the
+#'   current width unchanged.
+#' @param tongue Optional logical. \code{TRUE} attaches the dropdown with the
+#'   tongue unfurl animation, \code{FALSE} uses a detached panel, and
+#'   \code{NULL} leaves the current mode unchanged.
 #'
 #' @return No return value. Called for its side effect of updating the
 #'   client-side widget.
@@ -748,7 +761,11 @@ updateGlassMultiSelect <- function(
     search_threshold = NULL,
     selection_display = NULL,
     selection_max_items = NULL,
-    dropdown_max_height = NULL
+    dropdown_max_height = NULL,
+    size = NULL,
+    glass_strength = NULL,
+    width = NULL,
+    tongue = NULL
 ) {
   if (is.function(session$sendCustomMessage) && is.function(session$ns)) {
     .gt_check_session(session, "sendCustomMessage")
@@ -782,6 +799,10 @@ updateGlassMultiSelect <- function(
   if (!is.null(dropdown_max_height)) {
     dropdown_max_height <- .gt_css_unit(dropdown_max_height, "dropdown_max_height")
   }
+  if (!is.null(size)) size <- .gt_match_arg(size, c("md", "sm", "lg"), "size")
+  if (!is.null(glass_strength)) glass_strength <- .gt_glass_strength(glass_strength)
+  if (!is.null(width)) width <- .gt_css_unit(width, "width")
+  if (!is.null(tongue)) .gt_check_flag(tongue, "tongue")
 
   message <- list(
     preserve_selection = preserve_selection,
@@ -818,6 +839,10 @@ updateGlassMultiSelect <- function(
   if (!is.null(selection_display)) message$selection_display <- selection_display
   if (!is.null(selection_max_items)) message$selection_max_items <- selection_max_items
   if (!is.null(dropdown_max_height)) message$dropdown_max_height <- dropdown_max_height
+  if (!is.null(size)) message$size <- size
+  if (!is.null(glass_strength)) message$glass_strength <- glass_strength
+  if (!is.null(width)) message$width <- width
+  if (!is.null(tongue)) message$tongue <- tongue
 
   if (is.function(session$sendCustomMessage) && is.function(session$ns)) {
     session$sendCustomMessage(

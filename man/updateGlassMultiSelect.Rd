@@ -20,7 +20,11 @@ updateGlassMultiSelect(
   search_threshold = NULL,
   selection_display = NULL,
   selection_max_items = NULL,
-  dropdown_max_height = NULL
+  dropdown_max_height = NULL,
+  size = NULL,
+  glass_strength = NULL,
+  width = NULL,
+  tongue = NULL
 )
 }
 \arguments{
@@ -70,6 +74,19 @@ or \code{"auto"}. \code{NULL} keeps the current setting.}
 
 \item{dropdown_max_height}{Optional new option-area maximum height as a CSS
 unit. \code{NULL} keeps the current height.}
+
+\item{size}{Optional field density: \code{"md"}, \code{"sm"}, or
+\code{"lg"}. \code{NULL} leaves the current size unchanged.}
+
+\item{glass_strength}{Optional decorative glass intensity from 0 to 1.
+\code{NULL} leaves the current intensity unchanged.}
+
+\item{width}{Optional CSS width for the widget. \code{NULL} leaves the
+current width unchanged.}
+
+\item{tongue}{Optional logical. \code{TRUE} attaches the dropdown with the
+tongue unfurl animation, \code{FALSE} uses a detached panel, and
+\code{NULL} leaves the current mode unchanged.}
 }
 \value{
 No return value. Called for its side effect of updating the
@@ -90,6 +107,11 @@ This function now follows Shiny-style update semantics more closely:
 
 When \code{choices} is supplied and \code{selected} is not, the browser side
 keeps the intersection of the current selection and the new set of choices.
+
+Tongue mode, size, glass strength, width, and option-list height can change without
+rebuilding the input. Structural settings such as the field label, theme,
+and server mode are set by \code{glassMultiSelect()} when the widget is created;
+rebuild the widget with \code{shiny::renderUI()} to change those settings.
 }
 \seealso{
 Other glass select widgets:

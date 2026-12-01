@@ -527,6 +527,29 @@ test_that("updateGlassMultiSelect() sends transaction and display settings", {
   expect_equal(data$dropdown_max_height, "20rem")
 })
 
+test_that("updateGlassMultiSelect() validates and sends live appearance settings", {
+  send_mock <- mockery::mock()
+  fake_session <- list(sendInputMessage = send_mock)
+
+  updateGlassMultiSelect(fake_session, "pick", size = "lg", glass_strength = 0.25,
+                         dropdown_max_height = "180px", width = "100%", tongue = FALSE)
+  data <- mockery::mock_args(send_mock)[[1]][[2]]
+  expect_equal(data$size, "lg")
+  expect_equal(data$glass_strength, "0.25")
+  expect_equal(data$dropdown_max_height, "180px")
+  expect_equal(data$width, "100%")
+  expect_false(data$tongue)
+
+  expect_error(updateGlassMultiSelect(fake_session, "pick", size = "tiny"),
+               class = "glasstabs_error_bad_argument")
+  expect_error(updateGlassMultiSelect(fake_session, "pick", glass_strength = -1),
+               class = "glasstabs_error_bad_argument")
+  expect_error(updateGlassMultiSelect(fake_session, "pick", width = "nope"),
+               class = "glasstabs_error_bad_argument")
+  expect_error(updateGlassMultiSelect(fake_session, "pick", tongue = "yes"),
+               class = "glasstabs_error_bad_argument")
+})
+
 test_that("updateGlassMultiSelect() sends selected values unchanged", {
   send_mock <- mockery::mock()
   fake_session <- list(sendInputMessage = send_mock)

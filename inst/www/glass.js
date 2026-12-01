@@ -2687,6 +2687,9 @@
         syncSearchVisibility();
         syncUI();
       },
+      setAppearance: function (data) {
+        updateSelectAppearance(wrap, dropdown, trigger, data);
+      },
       clear: function (opts) {
         setValue(null, opts);
       },
@@ -3641,11 +3644,8 @@
         if (typeof maxItems === 'number') selectionMaxItems = maxItems;
         syncUI();
       },
-      setDropdownMaxHeight: function (value) {
-        if (!value) return;
-        var field = wrap.closest ? wrap.closest('.gt-ms-field') : null;
-        (field || wrap).style.setProperty('--ms-dropdown-max-height', value);
-        dropdown.style.setProperty('--ms-dropdown-max-height', value);
+      setAppearance: function (data) {
+        updateSelectAppearance(wrap, dropdown, trigger, data);
       },
       clear: function (opts) {
         setValue([], opts);
@@ -3659,6 +3659,41 @@
 
   function multiSelectSignature(ctrl) {
     return JSON.stringify({ value: ctrl.getValue(), style: ctrl.getStyle() });
+  }
+
+  function updateSelectAppearance(wrap, dropdown, trigger, data) {
+    if (hasOwn(data, 'size')) {
+      wrap.classList.remove('gt-size-sm', 'gt-size-lg');
+      if (data.size !== 'md') wrap.classList.add('gt-size-' + data.size);
+    }
+    if (hasOwn(data, 'glass_strength')) {
+      var strength = Number(data.glass_strength);
+      wrap.classList.toggle('gt-refined-glass', strength !== 1);
+      wrap.classList.toggle('gt-no-glass', strength === 0);
+      if (strength === 1) wrap.style.removeProperty('--gt-glass-strength');
+      else wrap.style.setProperty('--gt-glass-strength', String(strength));
+    }
+    if (hasOwn(data, 'dropdown_max_height')) {
+      wrap.style.setProperty('--ms-dropdown-max-height', data.dropdown_max_height);
+    }
+    if (hasOwn(data, 'width')) {
+      var field = wrap.closest('.gt-gs-field, .gt-ms-field');
+      if (field) {
+        field.style.width = data.width;
+        field.style.maxWidth = '100%';
+      }
+      wrap.style.width = '100%';
+      trigger.style.width = '100%';
+    }
+    if (hasOwn(data, 'tongue')) {
+      wrap.classList.toggle('gt-no-tongue', !data.tongue);
+    }
+    /* An open panel may be portaled outside the field. Keep its variables,
+       classes and position in sync with the resized trigger. */
+    refreshPortalTheme(wrap, dropdown);
+    if (dropdown.classList.contains('open') && wrap._gtScrollHandler) {
+      wrap._gtScrollHandler();
+    }
   }
 
   function applySingleSelectData(ctrl, data, el) {
@@ -3692,6 +3727,12 @@
     if ((hasOwn(data, 'searchable') || hasOwn(data, 'search_threshold')) &&
         typeof ctrl.setSearch === 'function') {
       ctrl.setSearch(data.searchable, data.search_threshold);
+    }
+    if ((hasOwn(data, 'size') || hasOwn(data, 'glass_strength') ||
+         hasOwn(data, 'dropdown_max_height') || hasOwn(data, 'width') ||
+         hasOwn(data, 'tongue')) &&
+        typeof ctrl.setAppearance === 'function') {
+      ctrl.setAppearance(data);
     }
     if (hasOwn(data, 'close') && data.close && typeof ctrl.close === 'function') {
       ctrl.close();
@@ -3738,8 +3779,11 @@
         typeof ctrl.setSelectionDisplay === 'function') {
       ctrl.setSelectionDisplay(data.selection_display, data.selection_max_items);
     }
-    if (hasOwn(data, 'dropdown_max_height') && typeof ctrl.setDropdownMaxHeight === 'function') {
-      ctrl.setDropdownMaxHeight(data.dropdown_max_height);
+    if ((hasOwn(data, 'size') || hasOwn(data, 'glass_strength') ||
+         hasOwn(data, 'dropdown_max_height') || hasOwn(data, 'width') ||
+         hasOwn(data, 'tongue')) &&
+        typeof ctrl.setAppearance === 'function') {
+      ctrl.setAppearance(data);
     }
     if (hasOwn(data, 'close') && data.close && typeof ctrl.close === 'function') {
       ctrl.close();

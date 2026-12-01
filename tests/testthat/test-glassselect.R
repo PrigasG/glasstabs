@@ -460,6 +460,31 @@ test_that("updateGlassSelect() sends automatic search settings", {
   expect_equal(data$search_threshold, 5L)
 })
 
+test_that("updateGlassSelect() validates and sends live appearance settings", {
+  send_mock <- mockery::mock()
+  fake_session <- list(sendInputMessage = send_mock)
+
+  updateGlassSelect(fake_session, "pick", size = "sm", glass_strength = 0,
+                    dropdown_max_height = "8rem", width = "130px", tongue = FALSE)
+  data <- mockery::mock_args(send_mock)[[1]][[2]]
+  expect_equal(data$size, "sm")
+  expect_equal(data$glass_strength, "0")
+  expect_equal(data$dropdown_max_height, "8rem")
+  expect_equal(data$width, "130px")
+  expect_false(data$tongue)
+
+  expect_error(updateGlassSelect(fake_session, "pick", size = "tiny"),
+               class = "glasstabs_error_bad_argument")
+  expect_error(updateGlassSelect(fake_session, "pick", glass_strength = 2),
+               class = "glasstabs_error_bad_argument")
+  expect_error(updateGlassSelect(fake_session, "pick", dropdown_max_height = "nope"),
+               class = "glasstabs_error_bad_argument")
+  expect_error(updateGlassSelect(fake_session, "pick", width = "nope"),
+               class = "glasstabs_error_bad_argument")
+  expect_error(updateGlassSelect(fake_session, "pick", tongue = "yes"),
+               class = "glasstabs_error_bad_argument")
+})
+
 test_that("updateGlassSelect() uses the namespaced custom-message path for Shiny sessions", {
   send_mock <- mockery::mock()
   fake_session <- list(

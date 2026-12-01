@@ -14,7 +14,12 @@ updateGlassSelect(
   disabled = NULL,
   disabled_choices = NULL,
   searchable = NULL,
-  search_threshold = NULL
+  search_threshold = NULL,
+  size = NULL,
+  glass_strength = NULL,
+  dropdown_max_height = NULL,
+  width = NULL,
+  tongue = NULL
 )
 }
 \arguments{
@@ -48,6 +53,22 @@ or \code{"auto"}. \code{NULL} keeps the current setting.}
 
 \item{search_threshold}{Optional new choice-count threshold used when
 \code{searchable = "auto"}. \code{NULL} keeps the current threshold.}
+
+\item{size}{Optional field density: \code{"md"}, \code{"sm"}, or
+\code{"lg"}. \code{NULL} leaves the current size unchanged.}
+
+\item{glass_strength}{Optional decorative glass intensity from 0 to 1.
+\code{NULL} leaves the current intensity unchanged.}
+
+\item{dropdown_max_height}{Optional CSS length for the scrollable option
+list. \code{NULL} leaves the current height unchanged.}
+
+\item{width}{Optional CSS width for the widget. \code{NULL} leaves the
+current width unchanged.}
+
+\item{tongue}{Optional logical. \code{TRUE} attaches the dropdown with the
+tongue unfurl animation, \code{FALSE} uses a detached panel, and
+\code{NULL} leaves the current mode unchanged.}
 }
 \value{
 No return value. Called for its side effect of updating the client-side
@@ -69,6 +90,11 @@ This function follows Shiny-style update semantics:
 
 When \code{choices} is supplied and \code{selected} is not, the browser side
 keeps the current selection if it is still present in the new choices.
+
+Tongue mode, size, glass strength, width, and option-list height can change without
+rebuilding the input. Structural settings such as the field label, theme,
+and server mode are set by \code{glassSelect()} when the widget is created;
+rebuild the widget with \code{shiny::renderUI()} to change those settings.
 }
 \seealso{
 Other glass select widgets:

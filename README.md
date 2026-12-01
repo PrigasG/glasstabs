@@ -254,6 +254,8 @@ Read values with ordinary Shiny inputs, use reactive helpers where useful, and u
 
 Use `updateGlassTabsUI()`, `updateGlassTabBadge()`, `updateGlassSelect()`, and `updateGlassMultiSelect()` to coordinate navigation and filters. For linked filters, `notify = "changed"` synchronizes each updated widget whose effective value changes. See the [linked filters guide](https://prigasg.github.io/glasstabs/articles/linked-filters.html) for coordinated updates.
 
+Both select update helpers can change tongue mode, size, glass strength, width, and dropdown height while the app runs. A choices-only update preserves the widget's current tongue mode.
+
 `glassPage()` is an experimental fillable page wrapper for `bslib`. It loads the glasstabs dependency automatically, so do not add a second `useGlassTabs()` call when using it.
 
 [Shiny modules](https://prigasg.github.io/glasstabs/articles/modules.html) · [Function reference](https://prigasg.github.io/glasstabs/reference/)

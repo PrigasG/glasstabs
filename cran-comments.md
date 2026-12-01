@@ -10,6 +10,8 @@ This is glasstabs 0.4.2. The previous CRAN release is 0.4.1.
   standard Shiny input bindings and update functions.
 - Improve dropdown placement in tight visible viewports and repair tab state
   when the last available tab is hidden, disabled, or removed.
+- Let both select update helpers change tongue mode, size, glass strength,
+  width, and dropdown height without recreating the input.
 - Expand examples, reference material, vignettes, and the PDF cheatsheet.
 
 See NEWS.md for the full release history.
@@ -18,7 +20,7 @@ See NEWS.md for the full release history.
 
 - Local Windows 11 x64, R 4.5.1, `R CMD check --as-cran --no-manual`
   on the final source archive: 0 errors, 0 warnings, 0 notes
-  (November 27, 2026).
+  (December 1, 2026).
 - The source-package archive was inspected: no private Regression Lab,
   roadmap, deployment manifest, stress worksheet, benchmarks, or generated
   website files, or website MP4/GIF media; all required runtime,

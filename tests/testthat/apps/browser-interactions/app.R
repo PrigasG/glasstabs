@@ -54,6 +54,17 @@ ui <- fluidPage(
     actionButton("auto_single_show", "Show automatic single search"),
     actionButton("auto_single_hide", "Hide automatic single search"),
     glassSelect(
+      "appearance_single", five_choices, selected = "a",
+      width = "160px", dropdown_max_height = "260px"
+    ),
+    glassMultiSelect(
+      "appearance_multi", five_choices, selected = "a",
+      width = "160px", dropdown_max_height = "260px"
+    ),
+    actionButton("appearance_compact", "Update select appearance"),
+    actionButton("appearance_reset", "Reset select appearance"),
+    actionButton("appearance_choices", "Update choices only"),
+    glassSelect(
       "disabled_update_single",
       choices,
       selected = "apple",
@@ -407,6 +418,25 @@ server <- function(input, output, session) {
 
   observeEvent(input$auto_single_hide, {
     updateGlassSelect(session, "auto_single", search_threshold = 6)
+  })
+
+  observeEvent(input$appearance_compact, {
+    updateGlassSelect(session, "appearance_single", size = "sm", glass_strength = 0,
+                      dropdown_max_height = "70px", width = "130px", tongue = FALSE)
+    updateGlassMultiSelect(session, "appearance_multi", size = "lg", glass_strength = 0.25,
+                           dropdown_max_height = "70px", width = "130px", tongue = FALSE)
+  })
+
+  observeEvent(input$appearance_reset, {
+    updateGlassSelect(session, "appearance_single", size = "md", glass_strength = 1,
+                      dropdown_max_height = "260px", width = "160px", tongue = TRUE)
+    updateGlassMultiSelect(session, "appearance_multi", size = "md", glass_strength = 1,
+                           dropdown_max_height = "260px", width = "160px", tongue = TRUE)
+  })
+
+  observeEvent(input$appearance_choices, {
+    updateGlassSelect(session, "appearance_single", choices = five_choices)
+    updateGlassMultiSelect(session, "appearance_multi", choices = five_choices)
   })
 
   observeEvent(input$refresh_disabled_choices, {
