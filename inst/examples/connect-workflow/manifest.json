@@ -398,17 +398,17 @@
         "RemoteHost": "api.github.com",
         "RemoteRepo": "glasstabs",
         "RemoteUsername": "PrigasG",
-        "RemoteRef": "61034f34b907cc265bed606a963596731d12994a",
-        "RemoteSha": "61034f34b907cc265bed606a963596731d12994a",
+        "RemoteRef": "a30e132d7b17a08fbb061877e2ab1443f1308826",
+        "RemoteSha": "a30e132d7b17a08fbb061877e2ab1443f1308826",
         "GithubRepo": "glasstabs",
         "GithubUsername": "PrigasG",
-        "GithubRef": "61034f34b907cc265bed606a963596731d12994a",
-        "GithubSHA1": "61034f34b907cc265bed606a963596731d12994a",
+        "GithubRef": "a30e132d7b17a08fbb061877e2ab1443f1308826",
+        "GithubSHA1": "a30e132d7b17a08fbb061877e2ab1443f1308826",
         "NeedsCompilation": "no",
-        "Packaged": "2026-11-28 02:57:18 UTC; priga",
+        "Packaged": "2026-12-01 21:06:44 UTC; priga",
         "Author": "George Arthur [aut, cre]",
         "Maintainer": "George Arthur <prigasgenthian48@gmail.com>",
-        "Built": "R 4.5.1; ; 2026-11-28 02:57:19 UTC; windows"
+        "Built": "R 4.5.1; ; 2026-12-01 21:06:45 UTC; windows"
       }
     },
     "glue": {
