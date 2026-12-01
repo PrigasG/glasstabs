@@ -335,8 +335,10 @@ starts unselected while everything else starts selected.
 
 One update subtlety is worth knowing: when choices are replaced without
 passing `disabled_choices`, the widget **keeps** the previous disabled
-rows. To change the disabled set, pass it explicitly in the same update
-(see “Updating from the server” below).
+values, even when they are temporarily absent. Custom hues also remain
+attached to their values across choice updates. To change the disabled
+set, pass it explicitly in the same update (see “Updating from the
+server” below).
 
 ## Grouped choices
 
@@ -960,6 +962,9 @@ If you are migrating a native multi-select, this is what changes:
 
 - `selected = NULL` means **all** choices selected. For an empty start,
   pass `selected = character(0)` explicitly.
+- On an update, `selected = NULL` means leave the current selection
+  alone; choices added by `updateGlassMultiSelect(choices = ...)` start
+  unselected. Pass `selected` explicitly to select them.
 - There is **no `clearable` argument** on
   [`glassMultiSelect()`](https://prigasg.github.io/glasstabs/reference/glassMultiSelect.md)
   — that belongs to the single-select. Clearing is `show_clear_all`.
@@ -969,6 +974,9 @@ If you are migrating a native multi-select, this is what changes:
   for the same `inputId` leaves search with nothing to answer it.
 - A choices-only update **keeps** the previous disabled rows; pass
   `disabled_choices` explicitly in the same update to change them.
+  Disabled values and custom hues remain attached to their choice values
+  if a choice leaves the current list or server search page and later
+  returns.
 - An empty filter is `character(0)` at `input$<inputId>`. If “empty
   means everything” in your app, resolve it with
   `glassMultiSelectValue(..., empty_behavior = "all")` instead of

@@ -192,6 +192,9 @@ glassSelect("region_dc", fruits, disabled_choices = "banana")
 
 `disabled` and `disabled_choices` can also be toggled at runtime with
 [`updateGlassSelect()`](https://prigasg.github.io/glasstabs/reference/updateGlassSelect.md).
+A choices-only update keeps the disabled values, including ones that
+temporarily leave the list or arrive later through server search. Pass
+`disabled_choices` explicitly to replace that set.
 
 ### Long selected labels
 

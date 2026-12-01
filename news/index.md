@@ -42,6 +42,11 @@
   option-list height without rebuilding the widget. Omitting these
   arguments preserves their current values; a choices-only update
   retains the existing tongue animation.
+- Choice updates now keep constructor-specified disabled values and
+  multi-select hues when a choice temporarily leaves and later returns.
+  This also covers choices loaded after the initial server-rendered
+  page; an explicit `disabled_choices` update still replaces the saved
+  set.
 - Add `glass_strength` (0 to 1) across tabs and both select widgets, and
   `size` for compact or large select triggers. Existing defaults remain.
   Decorative transfer intensity follows glass strength and is skipped at

@@ -408,9 +408,10 @@ with <code>disabled_choices = "banana"</code> and no explicit
 starts selected.</p>
 <p>One update subtlety is worth knowing: when choices are replaced
 without passing <code>disabled_choices</code>, the widget
-<strong>keeps</strong> the previous disabled rows. To change the
-disabled set, pass it explicitly in the same update (see “Updating from
-the server” below).</p>
+<strong>keeps</strong> the previous disabled values, even when they are
+temporarily absent. Custom hues also remain attached to their values
+across choice updates. To change the disabled set, pass it explicitly in
+the same update (see “Updating from the server” below).</p>
 </div>
 <div class="section level2">
 <h2 id="grouped-choices">Grouped choices<a class="anchor" aria-label="anchor" href="#grouped-choices"></a>
@@ -1091,6 +1092,10 @@ start), the default width is a compact <code>160px</code> (pass
 <code>selected = NULL</code> means <strong>all</strong> choices
 selected. For an empty start, pass <code>selected = character(0)</code>
 explicitly.</li>
+<li>On an update, <code>selected = NULL</code> means leave the current
+selection alone; choices added by
+<code>updateGlassMultiSelect(choices = ...)</code> start unselected.
+Pass <code>selected</code> explicitly to select them.</li>
 <li>There is <strong>no <code>clearable</code> argument</strong> on
 <code><a href="../reference/glassMultiSelect.html">glassMultiSelect()</a></code> — that belongs to the single-select.
 Clearing is <code>show_clear_all</code>.</li>
@@ -1103,7 +1108,9 @@ Clearing is <code>show_clear_all</code>.</li>
 leaves search with nothing to answer it.</li>
 <li>A choices-only update <strong>keeps</strong> the previous disabled
 rows; pass <code>disabled_choices</code> explicitly in the same update
-to change them.</li>
+to change them. Disabled values and custom hues remain attached to their
+choice values if a choice leaves the current list or server search page
+and later returns.</li>
 <li>An empty filter is <code>character(0)</code> at
 <code>input$&lt;inputId&gt;</code>. If “empty means everything” in your
 app, resolve it with

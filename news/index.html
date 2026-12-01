@@ -72,6 +72,7 @@
 <h3 id="select-appearance-and-integration-0-4-2">Select appearance and integration<a class="anchor" aria-label="anchor" href="#select-appearance-and-integration-0-4-2"></a></h3>
 <ul><li>
 <code><a href="../reference/updateGlassSelect.html">updateGlassSelect()</a></code> and <code><a href="../reference/updateGlassMultiSelect.html">updateGlassMultiSelect()</a></code> can now change tongue mode, input size, glass strength, width and option-list height without rebuilding the widget. Omitting these arguments preserves their current values; a choices-only update retains the existing tongue animation.</li>
+<li>Choice updates now keep constructor-specified disabled values and multi-select hues when a choice temporarily leaves and later returns. This also covers choices loaded after the initial server-rendered page; an explicit <code>disabled_choices</code> update still replaces the saved set.</li>
 <li>Add <code>glass_strength</code> (0 to 1) across tabs and both select widgets, and <code>size</code> for compact or large select triggers. Existing defaults remain. Decorative transfer intensity follows glass strength and is skipped at zero.</li>
 <li>Add independent <code>trigger_bg</code> and <code>dropdown_bg</code> custom theme surfaces.</li>
 <li>Single-select accepts <code>dropdown_max_height</code> for its option list.</li>

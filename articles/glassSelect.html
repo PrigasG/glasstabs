@@ -256,7 +256,10 @@ wider.</p>
 <span><span class="fu"><a href="../reference/glassSelect.html">glassSelect</a></span><span class="op">(</span><span class="st">"region_d"</span>, <span class="va">fruits</span>, disabled <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/glassSelect.html">glassSelect</a></span><span class="op">(</span><span class="st">"region_dc"</span>, <span class="va">fruits</span>, disabled_choices <span class="op">=</span> <span class="st">"banana"</span><span class="op">)</span></span></code></pre></div>
 <p><code>disabled</code> and <code>disabled_choices</code> can also be
-toggled at runtime with <code><a href="../reference/updateGlassSelect.html">updateGlassSelect()</a></code>.</p>
+toggled at runtime with <code><a href="../reference/updateGlassSelect.html">updateGlassSelect()</a></code>. A choices-only
+update keeps the disabled values, including ones that temporarily leave
+the list or arrive later through server search. Pass
+<code>disabled_choices</code> explicitly to replace that set.</p>
 <div class="section level3">
 <h3 id="long-selected-labels">Long selected labels<a class="anchor" aria-label="anchor" href="#long-selected-labels"></a>
 </h3>
