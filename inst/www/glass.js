@@ -1973,6 +1973,9 @@
       loading: false,
       query: ''
     };
+    /* Keep disabled values independently of the visible choice page so a
+       choices-only update can remove and later restore a disabled row. */
+    var disabledValues = new Set(parseJsonArrayAttr(wrap, 'data-disabled-values'));
 
     /* Value -> choice index for patchVisibility(): without it, every search
        keystroke scans all choices for every visible row (O(n^2)). Rebuilt
@@ -2000,6 +2003,7 @@
         _labelLower: label.toLowerCase(),
         _valueLower: value.toLowerCase()
       });
+      if (el.classList.contains('disabled')) disabledValues.add(value);
       if (el.classList.contains('selected')) {
         state.selected = value;
         state.selectedLabel = label;
@@ -2268,11 +2272,6 @@
 
       var oldSelected = preserveSel ? state.selected : null;
       var oldSelectedLabel = preserveSel ? state.selectedLabel : null;
-      var oldDisabled = new Set(state.choices.filter(function (ch) {
-        return ch.disabled;
-      }).map(function (ch) {
-        return ch.value;
-      }));
       choices = asChoiceArray(choices);
       state.loading = false;
       /* The guard timer belongs to the request that armed it. Only the
@@ -2297,11 +2296,16 @@
 
       /* Update state */
       state.choices = choices.map(function (ch) {
+        var value = String(ch.value);
+        if (typeof ch.disabled === 'boolean') {
+          if (ch.disabled) disabledValues.add(value);
+          else disabledValues.delete(value);
+        }
         return {
           label: String(ch.label),
-          value: String(ch.value),
+          value: value,
           hidden: false,
-          disabled: typeof ch.disabled === 'boolean' ? ch.disabled : oldDisabled.has(String(ch.value)),
+          disabled: disabledValues.has(value),
           group: ch.group ? String(ch.group) : '',
           _labelLower: String(ch.label).toLowerCase(),
           _valueLower: String(ch.value).toLowerCase()
@@ -2312,7 +2316,7 @@
           label: wrap.getAttribute('data-all-choice-label') || 'All',
           value: allValue,
           hidden: false,
-          disabled: oldDisabled.has(allValue),
+          disabled: disabledValues.has(allValue),
           group: '',
           _labelLower: (wrap.getAttribute('data-all-choice-label') || 'All').toLowerCase(),
           _valueLower: String(allValue).toLowerCase()
@@ -2660,6 +2664,7 @@
       },
       setDisabledChoices: function (vals) {
         var disabled = new Set(asValueArray(vals));
+        disabledValues = disabled;
         state.choices.forEach(function (ch) {
           ch.disabled = disabled.has(ch.value);
         });
@@ -2765,6 +2770,16 @@
       loading: false,
       query: ''
     };
+    /* Choice pages can be replaced independently of constructor settings. */
+    var disabledValues = new Set(parseJsonArrayAttr(wrap, 'data-disabled-values'));
+    var hueByValue = new Map();
+    try {
+      var initialHues = JSON.parse(wrap.getAttribute('data-hues') || '{}');
+      Object.keys(initialHues).forEach(function (value) {
+        var hue = Number(initialHues[value]);
+        if (isFinite(hue)) hueByValue.set(value, hue);
+      });
+    } catch (e) { /* Initial rows still provide their own hues. */ }
 
     /* Value -> choice index for patchVisibility(): without it, every search
        keystroke scans all choices for every visible row (O(n^2)). Rebuilt
@@ -2783,7 +2798,8 @@
       var value = el.getAttribute('data-value');
       var span = el.querySelector('span');
       var label = span ? span.textContent : value;
-      var hue = el.style.getPropertyValue('--opt-hue') || '210';
+      var hue = parseInt(el.style.getPropertyValue('--opt-hue'), 10);
+      if (isNaN(hue)) hue = 210;
 
       state.choices.push({
         label: label,
@@ -2791,10 +2807,12 @@
         hidden: false,
         disabled: el.classList.contains('disabled'),
         group: el.getAttribute('data-group') || '',
-        hue: parseInt(hue, 10) || 210,
+        hue: hue,
         _labelLower: label.toLowerCase(),
         _valueLower: value.toLowerCase()
       });
+      if (el.classList.contains('disabled')) disabledValues.add(value);
+      hueByValue.set(value, hue);
 
       if (el.classList.contains('checked')) {
         state.selected.add(value);
@@ -3202,11 +3220,6 @@
       var total = typeof opts.total === 'number' ? opts.total : null;
 
       var oldSelected = preserveSel ? new Set(state.selected) : new Set();
-      var oldDisabled = new Set(state.choices.filter(function (ch) {
-        return ch.disabled;
-      }).map(function (ch) {
-        return ch.value;
-      }));
       choices = asChoiceArray(choices);
       state.loading = false;
       /* The guard timer belongs to the request that armed it. Only the
@@ -3223,13 +3236,22 @@
       /* Update state */
       var n = choices.length;
       state.choices = choices.map(function (ch, i) {
+        var value = String(ch.value);
+        if (typeof ch.disabled === 'boolean') {
+          if (ch.disabled) disabledValues.add(value);
+          else disabledValues.delete(value);
+        }
+        var hue = hueByValue.has(value) ? hueByValue.get(value) :
+          (typeof ch.hue === 'number' ? ch.hue :
+            Math.round((200 + 360 * i / Math.max(1, n)) % 360));
+        hueByValue.set(value, hue);
         return {
           label: String(ch.label),
-          value: String(ch.value),
+          value: value,
           hidden: false,
-          disabled: typeof ch.disabled === 'boolean' ? ch.disabled : oldDisabled.has(String(ch.value)),
+          disabled: disabledValues.has(value),
           group: ch.group ? String(ch.group) : '',
-          hue: ch.hue || Math.round((200 + 360 * i / Math.max(1, n)) % 360),
+          hue: hue,
           _labelLower: String(ch.label).toLowerCase(),
           _valueLower: String(ch.value).toLowerCase()
         };
@@ -3612,6 +3634,7 @@
       },
       setDisabledChoices: function (vals) {
         var disabled = new Set(asValueArray(vals));
+        disabledValues = disabled;
         state.choices.forEach(function (ch) {
           ch.disabled = disabled.has(ch.value);
         });

@@ -50,7 +50,7 @@ test_that("glassMultiSelect(disabled_choices=) marks rows disabled", {
 
 test_that("glassMultiSelect() default selection skips disabled choices", {
   html <- as.character(glassMultiSelect("f", choices, disabled_choices = "banana"))
-  expect_false(grepl('&quot;banana&quot;', html, fixed = TRUE))
+  expect_true(grepl('data-selected-values="[&quot;apple&quot;,&quot;cherry&quot;]"', html, fixed = TRUE))
   expect_false(grepl('gt-ms-option checked disabled" data-value="banana"', html, fixed = TRUE))
 })
 

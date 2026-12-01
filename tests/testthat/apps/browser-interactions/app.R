@@ -78,6 +78,26 @@ ui <- fluidPage(
       show_style_switcher = FALSE
     ),
     actionButton("refresh_disabled_choices", "Refresh choices without disabled override"),
+    actionButton("hide_disabled_choices", "Temporarily remove disabled choices"),
+    actionButton("restore_disabled_choices", "Restore disabled choices"),
+    actionButton("enable_disabled_choices", "Enable formerly disabled choices"),
+    glassMultiSelect(
+      "custom_hue_update", choices, selected = "apple",
+      check_style = "filled", fill_colors = "multi",
+      hues = c(apple = 0, banana = 120, cherry = 300)
+    ),
+    glassMultiSelect("default_selected_multi", choices),
+    actionButton("extend_default_multi", "Add an option to default multiselect"),
+    glassSelect(
+      "server_constructor_single", choices, selected = "apple",
+      server = TRUE, server_limit = 1, disabled_choices = "banana"
+    ),
+    glassMultiSelect(
+      "server_constructor_multi", choices, selected = "apple",
+      server = TRUE, server_limit = 1, disabled_choices = "banana",
+      check_style = "filled", fill_colors = "multi",
+      hues = c(apple = 0, banana = 120, cherry = 300)
+    ),
     glassSelect(
       "all_update_single",
       choices,
@@ -445,6 +465,31 @@ server <- function(input, output, session) {
     updateGlassMultiSelect(session, "disabled_update_multi", choices = refreshed)
   })
 
+  observeEvent(input$hide_disabled_choices, {
+    remaining <- choices[c("Apple", "Cherry")]
+    updateGlassSelect(session, "disabled_update_single", choices = remaining)
+    updateGlassMultiSelect(session, "disabled_update_multi", choices = remaining)
+    updateGlassMultiSelect(session, "custom_hue_update", choices = remaining)
+  })
+
+  observeEvent(input$restore_disabled_choices, {
+    updateGlassSelect(session, "disabled_update_single", choices = choices)
+    updateGlassMultiSelect(session, "disabled_update_multi", choices = choices)
+    updateGlassMultiSelect(session, "custom_hue_update", choices = choices)
+  })
+
+  observeEvent(input$enable_disabled_choices, {
+    updateGlassSelect(session, "disabled_update_single", disabled_choices = character(0))
+    updateGlassMultiSelect(session, "disabled_update_multi", disabled_choices = character(0))
+  })
+
+  observeEvent(input$extend_default_multi, {
+    updateGlassMultiSelect(
+      session, "default_selected_multi",
+      choices = c(choices, Date = "date")
+    )
+  })
+
   observeEvent(input$all_update_single_change, {
     updateGlassSelect(
       session,
@@ -459,6 +504,8 @@ server <- function(input, output, session) {
     session = session,
     disabled_choices = "zeta"
   )
+  glassSelectServer("server_constructor_single", choices = choices, session = session)
+  glassMultiSelectServer("server_constructor_multi", choices = choices, session = session)
 
   # Stale-response fixture: the first search answers after a 2 s delay,
   # the second never answers. The client must drop the late first

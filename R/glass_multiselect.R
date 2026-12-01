@@ -225,6 +225,7 @@ glassMultiSelect <- function(
 
   selected <- vals[vals %in% selected]
 
+  has_custom_hues <- !is.null(hues)
   if (is.null(hues)) {
     hues <- .gt_hue_sequence(vals)
   } else {
@@ -546,6 +547,12 @@ glassMultiSelect <- function(
         `data-selection-max-items` = as.character(selection_max_items),
         `data-overflow-tooltip` = overflow_tooltip,
         `data-selected-values` = .gt_json_array(selected),
+        `data-disabled-values` = if (length(disabled_choices)) {
+          .gt_json_array(disabled_choices)
+        } else NULL,
+        `data-hues` = if (has_custom_hues) {
+          as.character(jsonlite::toJSON(as.list(hues), auto_unbox = TRUE))
+        } else NULL,
 
         shiny::div(
           class = "gt-ms-trigger",
@@ -1267,7 +1274,7 @@ glassMultiSelectServer <- function(
 .gt_choice_payload <- function(labels, values, hues = NULL, groups = NULL, disabled_choices = NULL) {
   groups <- groups %||% rep("", length(values))
   # NULL means "not specified": omit the field so the client keeps its
-  # previously loaded disabled state (oldDisabled fallback). An explicit
+  # previously loaded disabled state. An explicit
   # set, even character(0), is authoritative per row.
   disabled_set <- if (is.null(disabled_choices)) {
     NULL

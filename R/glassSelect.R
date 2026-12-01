@@ -335,6 +335,9 @@ glassSelect <- function(
         `data-no-matches-text` = no_matches_text,
         `data-searchable` = searchable,
         `data-search-threshold` = as.character(search_threshold),
+        `data-disabled-values` = if (length(disabled_choices)) {
+          .gt_json_array(disabled_choices)
+        } else NULL,
         `data-clearable` = tolower(as.character(clearable)),
         `data-all-choice-label` = all_choice_label,
         `data-all-choice-value` = all_choice_value,
