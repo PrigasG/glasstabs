@@ -74,6 +74,6 @@ runGlassExample("modernization")
 runGlassExample("final-features")
 ```
 
-Review the [changelog](../news/index.html), [troubleshooting](troubleshooting.html)
+Review the [changelog](https://prigasg.github.io/glasstabs/news/index.html), [troubleshooting](troubleshooting.html)
 and [deployment guide](posit-connect.html) for more examples. Physical mobile
 and third-party widget integration can be checked in the interactive examples.
