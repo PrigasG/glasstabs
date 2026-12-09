@@ -16,17 +16,16 @@ This is glasstabs 0.4.2. The previous CRAN release is 0.4.1.
 
 See NEWS.md for the full release history.
 
+## Resubmission
+
+The December 9, 2026 incoming pretests reported two NOTEs. The DESCRIPTION
+sentence containing "closable" has been rephrased, and the relative changelog
+URL in the 0.4.2 vignette has been replaced with a working absolute URL.
+
 ## Checks
 
-- Local Windows 11 x64, R 4.5.1, `R CMD check --as-cran --no-manual`
-  on the final source archive: 0 errors, 0 warnings, 0 notes
-  (December 1, 2026).
-- The source-package archive was inspected: no private Regression Lab,
-  roadmap, deployment manifest, stress worksheet, benchmarks, or generated
-  website files, or website MP4/GIF media; all required runtime,
-  documentation, examples, and test fixtures were present.
-- The pkgdown site built with `install = FALSE`; `pkgdown::check_pkgdown()`
-  found no problems.
-- GitHub Actions passed on Windows, macOS, Ubuntu R release, Ubuntu R
-  oldrel-1, and Ubuntu R devel; lint, test coverage, pkgdown build, and
-  website deployment also passed.
+- Local Windows 11 x64, R 4.5.1: `R CMD check --as-cran --no-manual` on the
+  rebuilt source archive completed with 0 errors, 0 warnings, and 1 note
+  (December 9, 2026). The note was "unable to verify current time" in the
+  future-file-timestamps check; all package, documentation, vignette, example,
+  and test checks passed.

@@ -90,11 +90,10 @@ This function follows Shiny-style update semantics:
 
 When \code{choices} is supplied and \code{selected} is not, the browser side
 keeps the current selection if it is still present in the new choices.
-
 Tongue mode, size, glass strength, width, and option-list height can change without
 rebuilding the input. Structural settings such as the field label, theme,
-and server mode are set by \code{glassSelect()} when the widget is created;
-rebuild the widget with \code{shiny::renderUI()} to change those settings.
+and server mode are set by \code{\link[=glassSelect]{glassSelect()}} when the widget is created;
+rebuild the widget with \code{\link[shiny:renderUI]{shiny::renderUI()}} to change those settings.
 }
 \seealso{
 Other glass select widgets:
