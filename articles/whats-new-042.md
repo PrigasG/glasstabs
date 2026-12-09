@@ -81,7 +81,7 @@ runGlassExample("final-features")
 ```
 
 Review the
-[changelog](https://prigasg.github.io/glasstabs/news/index.md),
+[changelog](https://prigasg.github.io/glasstabs/news/index.html),
 [troubleshooting](https://prigasg.github.io/glasstabs/articles/troubleshooting.md)
 and [deployment
 guide](https://prigasg.github.io/glasstabs/articles/posit-connect.md)
