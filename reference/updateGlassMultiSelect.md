@@ -147,7 +147,6 @@ This function now follows Shiny-style update semantics more closely:
 
 When `choices` is supplied and `selected` is not, the browser side keeps
 the intersection of the current selection and the new set of choices.
-
 Tongue mode, size, glass strength, width, and option-list height can
 change without rebuilding the input. Structural settings such as the
 field label, theme, and server mode are set by

@@ -121,11 +121,10 @@ This function follows Shiny-style update semantics:
 - `check_style = NULL` leaves the current style unchanged
 
 When `choices` is supplied and `selected` is not, the browser side keeps
-the current selection if it is still present in the new choices.
-
-Tongue mode, size, glass strength, width, and option-list height can
-change without rebuilding the input. Structural settings such as the
-field label, theme, and server mode are set by
+the current selection if it is still present in the new choices. Tongue
+mode, size, glass strength, width, and option-list height can change
+without rebuilding the input. Structural settings such as the field
+label, theme, and server mode are set by
 [`glassSelect()`](https://prigasg.github.io/glasstabs/reference/glassSelect.md)
 when the widget is created; rebuild the widget with
 [`shiny::renderUI()`](https://rdrr.io/pkg/shiny/man/renderUI.html) to
