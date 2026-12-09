@@ -1516,7 +1516,9 @@ test_that("browser: select options support arrow keys and Enter", {
   on.exit(app$stop(), add = TRUE)
   app$wait_for_idle()
 
-  app$click(selector = "#fruit-trigger")
+  # Pointer hit testing is covered separately. Open controls directly here
+  # so scrolling to a distant trigger cannot race the keyboard interaction.
+  app$get_js("document.getElementById('fruit-trigger').click(); true")
   app$wait_for_js("document.querySelector('#fruit-dropdown.open') !== null")
   app$wait_for_js("document.activeElement.closest('.gt-gs-search') !== null")
   expect_true(app$get_js("
@@ -1538,8 +1540,13 @@ test_that("browser: select options support arrow keys and Enter", {
   "))
   app$wait_for_idle()
   expect_equal(app$get_value(input = "fruit"), "banana")
+  app$wait_for_js("
+    document.getElementById('fruit-dropdown').parentElement ===
+      document.getElementById('fruit-wrap')
+  ")
 
-  app$click(selector = "#cats-trigger")
+  app$get_js("document.getElementById('cats-trigger').scrollIntoView({block:'center'}); true")
+  app$get_js("document.getElementById('cats-trigger').click(); true")
   app$wait_for_js("document.querySelector('#cats-dropdown.open') !== null")
   expect_true(app$get_js("
     (function() {
