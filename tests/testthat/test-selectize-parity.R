@@ -61,6 +61,7 @@ test_that("glassMultiSelect() explicit selection may include disabled choices", 
 })
 
 test_that("update fns can send the whole-widget disabled flag", {
+  skip_if_not_installed("mockery")
   gs <- mockery::mock()
   updateGlassSelect(list(sendInputMessage = gs), "f", disabled = TRUE)
   expect_true(mockery::mock_args(gs)[[1]][[2]]$disabled)
@@ -71,6 +72,7 @@ test_that("update fns can send the whole-widget disabled flag", {
 })
 
 test_that("update fns can send disabled choices without replacing choices", {
+  skip_if_not_installed("mockery")
   gs <- mockery::mock()
   updateGlassSelect(list(sendInputMessage = gs), "f", disabled_choices = "banana")
   gs_msg <- mockery::mock_args(gs)[[1]][[2]]
@@ -85,6 +87,7 @@ test_that("update fns can send disabled choices without replacing choices", {
 })
 
 test_that("update choices payload carries disabled flags", {
+  skip_if_not_installed("mockery")
   gs <- mockery::mock()
   updateGlassSelect(
     list(sendInputMessage = gs), "f",
@@ -140,6 +143,7 @@ test_that("glassMultiSelect() renders group headers for named-list choices", {
 })
 
 test_that("update choices payload carries group labels", {
+  skip_if_not_installed("mockery")
   gs <- mockery::mock()
   updateGlassSelect(
     list(sendInputMessage = gs), "f",

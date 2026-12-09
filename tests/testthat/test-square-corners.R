@@ -92,6 +92,7 @@ test_that("server choice refreshes do not commit current selections", {
 })
 
 test_that("update*() can switch shape at runtime via a message field", {
+  skip_if_not_installed("mockery")
   gs_send <- mockery::mock()
   updateGlassSelect(list(sendInputMessage = gs_send), "pick", shape = "square")
   expect_equal(mockery::mock_args(gs_send)[[1]][[2]]$shape, "square")

@@ -465,6 +465,7 @@ test_that("glassMultiSelectValue() resolves explicit empty behavior", {
 })
 
 test_that("updateGlassMultiSelect() sends normalized choices", {
+  skip_if_not_installed("mockery")
   send_mock <- mockery::mock()
   fake_session <- list(sendInputMessage = send_mock)
 
@@ -484,6 +485,7 @@ test_that("updateGlassMultiSelect() sends normalized choices", {
 })
 
 test_that("updateGlassMultiSelect() sends disabled state only when requested", {
+  skip_if_not_installed("mockery")
   send_mock <- mockery::mock()
   fake_session <- list(sendInputMessage = send_mock)
 
@@ -500,6 +502,7 @@ test_that("updateGlassMultiSelect() sends disabled state only when requested", {
 })
 
 test_that("updateGlassMultiSelect() sends transaction and display settings", {
+  skip_if_not_installed("mockery")
   send_mock <- mockery::mock()
   fake_session <- list(sendInputMessage = send_mock)
 
@@ -528,6 +531,7 @@ test_that("updateGlassMultiSelect() sends transaction and display settings", {
 })
 
 test_that("updateGlassMultiSelect() validates and sends live appearance settings", {
+  skip_if_not_installed("mockery")
   send_mock <- mockery::mock()
   fake_session <- list(sendInputMessage = send_mock)
 
@@ -551,6 +555,7 @@ test_that("updateGlassMultiSelect() validates and sends live appearance settings
 })
 
 test_that("updateGlassMultiSelect() sends selected values unchanged", {
+  skip_if_not_installed("mockery")
   send_mock <- mockery::mock()
   fake_session <- list(sendInputMessage = send_mock)
 
@@ -583,6 +588,7 @@ test_that("updateGlassMultiSelect() uses retryable custom messages for Shiny ses
 })
 
 test_that("updateGlassMultiSelect() falls back to input messages when ns() is unavailable", {
+  skip_if_not_installed("mockery")
   custom_mock <- mockery::mock()
   input_mock <- mockery::mock()
   fake_session <- list(
@@ -600,6 +606,7 @@ test_that("updateGlassMultiSelect() falls back to input messages when ns() is un
 })
 
 test_that("updateGlassMultiSelect() allows clearing with character(0)", {
+  skip_if_not_installed("mockery")
   send_mock <- mockery::mock()
   fake_session <- list(sendInputMessage = send_mock)
 
@@ -614,6 +621,7 @@ test_that("updateGlassMultiSelect() allows clearing with character(0)", {
 })
 
 test_that("updateGlassMultiSelect() sends style when provided", {
+  skip_if_not_installed("mockery")
   send_mock <- mockery::mock()
   fake_session <- list(sendInputMessage = send_mock)
 
@@ -628,6 +636,7 @@ test_that("updateGlassMultiSelect() sends style when provided", {
 })
 
 test_that("updateGlassMultiSelect() sends shape when provided", {
+  skip_if_not_installed("mockery")
   send_mock <- mockery::mock()
   fake_session <- list(sendInputMessage = send_mock)
 
@@ -688,6 +697,7 @@ test_that("updateGlassMultiSelect() validates session, disabled, and selection",
 })
 
 test_that("updateGlassMultiSelect() sends transaction defaults when no fields change", {
+  skip_if_not_installed("mockery")
   send_mock <- mockery::mock()
   fake_session <- list(sendInputMessage = send_mock)
 

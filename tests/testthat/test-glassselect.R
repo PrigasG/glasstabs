@@ -352,6 +352,7 @@ test_that("glassSelectValue() falls back to NULL when input missing", {
 
 
 test_that("updateGlassSelect() sends normalized choices", {
+  skip_if_not_installed("mockery")
   send_mock <- mockery::mock()
   fake_session <- list(sendInputMessage = send_mock)
 
@@ -368,6 +369,7 @@ test_that("updateGlassSelect() sends normalized choices", {
 })
 
 test_that("updateGlassSelect() sends disabled choice state only when requested", {
+  skip_if_not_installed("mockery")
   send_mock <- mockery::mock()
   fake_session <- list(sendInputMessage = send_mock)
 
@@ -379,6 +381,7 @@ test_that("updateGlassSelect() sends disabled choice state only when requested",
 })
 
 test_that("updateGlassSelect() sends selected value unchanged", {
+  skip_if_not_installed("mockery")
   send_mock <- mockery::mock()
   fake_session <- list(sendInputMessage = send_mock)
 
@@ -390,6 +393,7 @@ test_that("updateGlassSelect() sends selected value unchanged", {
 })
 
 test_that("updateGlassSelect() sends shape when provided", {
+  skip_if_not_installed("mockery")
   send_mock <- mockery::mock()
   fake_session <- list(sendInputMessage = send_mock)
 
@@ -400,6 +404,7 @@ test_that("updateGlassSelect() sends shape when provided", {
 })
 
 test_that("updateGlassSelect() omits shape when not supplied", {
+  skip_if_not_installed("mockery")
   send_mock <- mockery::mock()
   fake_session <- list(sendInputMessage = send_mock)
 
@@ -415,6 +420,7 @@ test_that("updateGlassSelect() rejects an invalid shape", {
 })
 
 test_that("updateGlassSelect() allows clearing with character(0)", {
+  skip_if_not_installed("mockery")
   send_mock <- mockery::mock()
   fake_session <- list(sendInputMessage = send_mock)
 
@@ -434,6 +440,7 @@ test_that("updateGlassSelect() rejects multiple selected values", {
 })
 
 test_that("updateGlassSelect() sends empty message when no updates supplied", {
+  skip_if_not_installed("mockery")
   send_mock <- mockery::mock()
   fake_session <- list(sendInputMessage = send_mock)
 
@@ -445,6 +452,7 @@ test_that("updateGlassSelect() sends empty message when no updates supplied", {
 })
 
 test_that("updateGlassSelect() sends automatic search settings", {
+  skip_if_not_installed("mockery")
   send_mock <- mockery::mock()
   fake_session <- list(sendInputMessage = send_mock)
 
@@ -461,6 +469,7 @@ test_that("updateGlassSelect() sends automatic search settings", {
 })
 
 test_that("updateGlassSelect() validates and sends live appearance settings", {
+  skip_if_not_installed("mockery")
   send_mock <- mockery::mock()
   fake_session <- list(sendInputMessage = send_mock)
 
@@ -486,6 +495,7 @@ test_that("updateGlassSelect() validates and sends live appearance settings", {
 })
 
 test_that("updateGlassSelect() uses the namespaced custom-message path for Shiny sessions", {
+  skip_if_not_installed("mockery")
   send_mock <- mockery::mock()
   fake_session <- list(
     sendCustomMessage = send_mock,
@@ -644,6 +654,7 @@ test_that("glassSelect() treats an empty-string value as a real choice", {
 })
 
 test_that("updateGlassSelect() sends an empty-string selection through", {
+  skip_if_not_installed("mockery")
   send_mock <- mockery::mock()
   fake_session <- list(
     sendCustomMessage = send_mock,
