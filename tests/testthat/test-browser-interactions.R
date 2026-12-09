@@ -86,7 +86,23 @@ test_that("browser: glassSelect opens and clicking an option updates input", {
       document.querySelector('#fruit-trigger').offsetWidth
     ) <= 2
   "))
+  app$wait_for_js("
+    (function() {
+      var dropdown = document.querySelector('#fruit-dropdown');
+      var option = dropdown.querySelector('.gt-gs-option[data-value=banana]');
+      var panel = dropdown.getBoundingClientRect();
+      var target = option.getBoundingClientRect();
+      var x = target.left + target.width / 2;
+      var y = target.top + target.height / 2;
+      return Math.abs(panel.height - dropdown.offsetHeight) <= 1 &&
+        option.contains(document.elementFromPoint(x, y));
+    })()
+  ")
   app$click(selector = "#fruit-dropdown .gt-gs-option[data-value='banana']")
+  app$wait_for_js("
+    document.querySelector('#fruit-dropdown .gt-gs-option[data-value=banana]')
+      .classList.contains('selected')
+  ")
   app$wait_for_idle()
 
   expect_equal(app$get_value(input = "fruit"), "banana")
