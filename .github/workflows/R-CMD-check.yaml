@@ -20,7 +20,9 @@ jobs:
           # binaries as zstd-compressed .tgz files, which pak cannot extract
           # ("unknown archive type"). CRAN's R 4.5 binaries are plain gzip.
           # Revert to release once CRAN/pak handle zstd.
-          - {os: macos-latest,   r: "4.5"}
+          # The Intel runner avoids intermittent macOS ARM64 runner queues
+          # that cancel jobs before checkout.
+          - {os: macos-15-intel, r: "4.5"}
           - {os: windows-latest, r: "release"}
           - {os: ubuntu-latest,  r: "devel",  http-user-agent: 'release'}
           - {os: ubuntu-latest,  r: "release"}
