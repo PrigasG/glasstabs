@@ -2,6 +2,8 @@
 
 ## glasstabs 0.4.2
 
+CRAN release: 2026-12-09
+
 ### Final workspace and form additions
 
 - Add opt-in persistent tab ordering (`persist_order`, `initial_order`,
